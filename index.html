@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVN Tecnologia | Se tem repetição, tem automação</title>
+<meta name="description" content="Robôs e sistemas que fazem sozinhos o trabalho repetitivo da sua empresa: atendimento no WhatsApp, pedidos, planilhas, avisos e integrações. Bragança Paulista - SP.">
+<link rel="icon" href="logo.png">
+<meta property="og:title" content="CVN Tecnologia | Se tem repetição, tem automação">
+<meta property="og:description" content="Robôs e sistemas que fazem sozinhos o trabalho repetitivo da sua empresa.">
+<meta property="og:image" content="logo.png">
+<style>
+  :root{
+    --preto:#111111; --ouro:#f5b301; --ouro-escuro:#c98f00;
+    --texto:#222; --cinza:#5d5d5d; --linha:#e7e4dc; --fundo:#faf8f3; --branco:#fff; --zap:#1fa855;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--texto);background:var(--branco);line-height:1.6;font-size:17px}
+  a{color:inherit}
+  .box{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  header{background:var(--preto);color:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #262626}
+  header .box{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.3px}
+  .marca img{width:36px;height:36px;border-radius:50%}
+  .marca small{display:block;font-weight:400;font-size:11px;letter-spacing:3px;color:#bdbdbd;margin-top:-4px}
+  nav a{color:#d6d6d6;text-decoration:none;margin-left:22px;font-size:15px}
+  nav a:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ouro);color:#111;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:8px;transition:background .15s}
+  .btn:hover{background:#ffc21f}
+  .btn.zap{background:var(--zap);color:#fff}
+  .btn.zap:hover{background:#19934a}
+  .btn.vazado{background:transparent;color:#fff;border:1px solid #444}
+  .btn.vazado:hover{border-color:#777;background:transparent}
+  .btn.peq{padding:9px 16px;font-size:15px}
+  @media(max-width:760px){nav .link{display:none}}
+
+  /* abertura */
+  .abertura{background:var(--preto);color:#fff;padding:70px 0 78px}
+  .abertura .box{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .etiqueta{display:inline-block;color:var(--ouro);font-size:14px;font-weight:600;letter-spacing:.5px;margin-bottom:14px}
+  h1{font-size:52px;line-height:1.08;letter-spacing:-1px;margin-bottom:20px}
+  h1 em{font-style:normal;color:var(--ouro)}
+  .abertura p.sub{color:#cfcfcf;font-size:19px;max-width:530px;margin-bottom:28px}
+  .acoes{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  @media(max-width:860px){.abertura .box{grid-template-columns:1fr}h1{font-size:38px}}
+
+  /* painel de atividade */
+  .registro{background:#1a1a1a;border:1px solid #2c2c2c;border-radius:14px;padding:18px 18px 8px;font-size:14.5px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+  .registro .tit{display:flex;justify-content:space-between;color:#9a9a9a;font-size:13px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #2c2c2c}
+  .registro .tit b{color:#fff;font-weight:600}
+  .registro .tit span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2bd46a;margin-right:6px}
+  .linha-r{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #242424;color:#e6e6e6}
+  .linha-r:last-child{border:0}
+  .linha-r time{color:#7d7d7d;font-variant-numeric:tabular-nums;flex:0 0 42px}
+  .linha-r .ok{color:var(--ouro);flex:0 0 14px}
+  .linha-r small{display:block;color:#8d8d8d;font-size:12.5px}
+
+  section{padding:76px 0}
+  .claro{background:var(--fundo)}
+  h2{font-size:32px;line-height:1.2;letter-spacing:-.3px;margin-bottom:12px}
+  .intro{color:var(--cinza);font-size:18px;max-width:660px;margin-bottom:40px}
+
+  /* serviços */
+  .servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .serv{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:24px}
+  .serv .ic{width:42px;height:42px;border-radius:10px;background:#111;color:var(--ouro);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .serv .ic svg{width:21px;height:21px}
+  .serv h3{font-size:18px;margin-bottom:6px}
+  .serv p{color:var(--cinza);font-size:15.5px}
+  .serv .ex{margin-top:10px;font-size:14px;color:#7a6a3a}
+  @media(max-width:900px){.servicos{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.servicos{grid-template-columns:1fr}}
+
+  /* passos */
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .passo{border-left:3px solid var(--ouro);padding:4px 0 4px 20px}
+  .passo .n{color:var(--ouro-escuro);font-weight:700;font-size:14px;letter-spacing:1px;margin-bottom:4px}
+  .passo h3{font-size:19px;margin-bottom:6px}
+  .passo p{color:var(--cinza);font-size:16px}
+  @media(max-width:860px){.passos{grid-template-columns:1fr}}
+
+  /* destaque */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  @media(max-width:860px){.duas{grid-template-columns:1fr}}
+  .selo{display:inline-block;background:#111;color:var(--ouro);font-size:13px;font-weight:600;padding:5px 12px;border-radius:20px;margin-bottom:14px;letter-spacing:.4px}
+  .marcar{list-style:none;margin-bottom:26px}
+  .marcar li{padding:7px 0 7px 30px;position:relative}
+  .marcar li:before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border-radius:50%;background:var(--ouro);box-shadow:inset 0 0 0 5px #fff,0 0 0 1px var(--ouro)}
+  .claro .marcar li:before{box-shadow:inset 0 0 0 5px var(--fundo),0 0 0 1px var(--ouro)}
+  .celular{background:#0b141a;border:10px solid #2a2a2a;border-radius:34px;max-width:320px;margin:0 auto;overflow:hidden;box-shadow:0 26px 50px rgba(0,0,0,.25)}
+  .cel-topo{background:#1f2c34;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:14px;color:#e9edef}
+  .cel-topo .av{width:32px;height:32px;border-radius:50%;background:#e9a23b;display:flex;align-items:center;justify-content:center;font-weight:700;color:#111}
+  .cel-topo b{display:block;font-size:14px}
+  .cel-topo span{font-size:11px;color:#8fa3ad}
+  .conversa{padding:14px 10px 18px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.4}
+  .msg{max-width:84%;padding:7px 10px 16px;border-radius:9px;position:relative;color:#e9edef}
+  .msg i{position:absolute;right:8px;bottom:3px;font-size:10px;color:#8fa3ad;font-style:normal}
+  .cli{background:#202c33;align-self:flex-start;border-top-left-radius:2px}
+  .robo{background:#005c4b;align-self:flex-end;border-top-right-radius:2px}
+  .imp{align-self:center;background:#182229;color:#8fa3ad;font-size:12px;padding:5px 10px;border-radius:7px}
+
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .tags span{background:#fff;border:1px solid var(--linha);padding:8px 16px;border-radius:30px;font-size:15px}
+
+  .sobre{background:var(--preto);color:#eee}
+  .sobre h2{color:#fff}
+  .sobre p{color:#cfcfcf;max-width:720px;margin-bottom:14px;font-size:18px}
+  .sobre strong{color:var(--ouro);font-weight:600}
+
+  details{border-bottom:1px solid var(--linha);padding:18px 0}
+  summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";color:var(--ouro-escuro);font-size:24px;line-height:1}
+  details[open] summary:after{content:"–"}
+  details p{color:var(--cinza);margin-top:10px;max-width:760px}
+
+  .final{text-align:center;background:var(--preto);color:#fff}
+  .final h2{font-size:40px;margin-bottom:10px}
+  .final h2 em{font-style:normal;color:var(--ouro)}
+  .final p{color:#bdbdbd;margin-bottom:26px;font-size:18px}
+  footer{background:#0a0a0a;color:#8a8a8a;font-size:14px;padding:26px 0;border-top:1px solid #222}
+  footer .box{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* sob medida */
+  .escuro2{background:#161616;color:#eee}
+  .escuro2 h2{color:#fff}
+  .escuro2 .intro{color:#bdbdbd}
+  .escuro2 .marcar li{color:#e2e2e2}
+  .escuro2 .marcar li:before{box-shadow:inset 0 0 0 5px #161616,0 0 0 1px var(--ouro)}
+  .escuro2 .selo{background:var(--ouro);color:#111}
+  .ideias{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ideias div{background:#1f1f1f;border:1px solid #2c2c2c;border-radius:10px;padding:14px 15px}
+  .ideias h4{color:#fff;font-size:15.5px;margin-bottom:4px}
+  .ideias p{color:#bdbdbd;font-size:14px;line-height:1.45;margin-bottom:6px}
+  .ideias span{color:var(--ouro);font-size:12.5px}
+  @media(max-width:600px){.ideias{grid-template-columns:1fr}}
+  #sob-medida .duas{align-items:start}
+  .pedido-form{background:#fff;color:var(--texto);border-radius:14px;padding:26px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+  .pedido-form h3{font-size:20px;margin-bottom:2px}
+  .pedido-form p{color:var(--cinza);font-size:15px;margin-bottom:16px}
+  .pedido-form label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+  .pedido-form input,.pedido-form textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #d8d4ca;border-radius:8px;background:#fdfcf9}
+  .pedido-form input:focus,.pedido-form textarea:focus{outline:2px solid var(--ouro);border-color:var(--ouro)}
+  .pedido-form .btn{width:100%;justify-content:center;margin-top:18px;border:0;cursor:pointer;font-size:16px}
+
+  .flutua{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--zap);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:20}
+  .flutua svg{width:30px;height:30px;fill:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="box">
+    <a class="marca" href="#"><img src="logo.png" alt="CVN Tecnologia"><span>CVN<small>TECNOLOGIA</small></span></a>
+    <nav>
+      <a class="link" href="#servicos">Serviços</a>
+      <a class="link" href="#como-trabalhamos">Como trabalhamos</a>
+      <a class="link" href="#restaurantes">Restaurantes</a>
+      <a class="link" href="#sob-medida">Sob medida</a>
+      <a class="link" href="#perguntas">Dúvidas</a>
+      <a class="btn peq zap" href="https://wa.me/5511976912277?text=Ol%C3%A1!%20Vi%20o%20site%20da%20CVN%20e%20quero%20automatizar%20uma%20tarefa." target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<div class="abertura">
+  <div class="box">
+    <div>
+      <span class="etiqueta">CVN Tecnologia · Automação para empresas</span>
+      <h1>Se tem repetição,<br><em>tem automação.</em></h1>
+      <p class="sub">Criamos robôs e sistemas que fazem sozinhos o trabalho repetitivo da sua empresa: atender clientes, lançar pedidos, preencher planilhas, mandar avisos. Você e sua equipe ficam com o que precisa de gente.</p>
+      <div class="acoes">
+        <a class="btn zap" href="https://wa.me/5511976912277?text=Ol%C3%A1!%20Vi%20o%20site%20da%20CVN%20e%20quero%20automatizar%20uma%20tarefa." target="_blank" rel="noopener">Contar minha tarefa</a>
+        <a class="btn vazado" href="#servicos">Ver o que fazemos</a>
+      </div>
+    </div>
+    <div>
+      <div class="registro" aria-label="Exemplo de tarefas feitas por um robô">
+        <div class="tit"><b>Hoje, sem ninguém mexer</b><span>funcionando</span></div>
+        <div class="linha-r"><time>07:00</time><span class="ok">✓</span><div>Cardápio do dia enviado para 214 clientes<small>e trocado na 99 e no iFood</small></div></div>
+        <div class="linha-r"><time>11:42</time><span class="ok">✓</span><div>Pedido #027 anotado no WhatsApp<small>comanda impressa na cozinha</small></div></div>
+        <div class="linha-r"><time>11:44</time><span class="ok">✓</span><div>Comprovante Pix conferido<small>valor, data e recebedor</small></div></div>
+        <div class="linha-r"><time>14:35</time><span class="ok">✓</span><div>Relatório de vendas do dia pronto<small>enviado para o dono</small></div></div>
+        <div class="linha-r"><time>18:00</time><span class="ok">✓</span><div>Lembrete de pagamento para 12 clientes<small>só para quem ainda não pagou</small></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="servicos" class="claro">
+  <div class="box">
+    <h2>O que dá para automatizar</h2>
+    <p class="intro">Se alguém da sua empresa faz a mesma coisa todo dia, do mesmo jeito, provavelmente um robô pode fazer por ela. Alguns exemplos:</p>
+    <div class="servicos">
+      <div class="serv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.9A8 8 0 1 1 21 12z"/></svg></div><h3>Atendimento no WhatsApp</h3><p>Robô que responde clientes, tira dúvidas, manda orçamento e agenda horário, a qualquer hora.</p><p class="ex">Ex.: "qual o horário?", "quanto custa?", "tem vaga amanhã?"</p></div>
+      <div class="serv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M6 14h12v7H6z"/></svg></div><h3>Pedidos e vendas</h3><p>Pedido que chega por mensagem, site ou aplicativo é anotado, conferido e vai direto para quem prepara.</p><p class="ex">Ex.: comanda impressa, pedido lançado no sistema</p></div>
+      <div class="serv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h3>Planilhas e relatórios</h3><p>Dados copiados de um lugar para outro, contas somadas e relatório pronto no fim do dia, sem digitar nada.</p><p class="ex">Ex.: vendas do dia, controle de estoque, fechamento</p></div>
+      <div class="serv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Avisos e lembretes</h3><p>Mensagens automáticas na hora certa, para o cliente ou para a sua equipe, com alarme quando é urgente.</p><p class="ex">Ex.: cobrança, confirmação de horário, estoque baixo</p></div>
+      <div class="serv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><h3>Integração entre sistemas</h3><p>Programas que não conversam entre si passam a trocar informação sozinhos, sem você copiar e colar.</p><p class="ex">Ex.: WhatsApp, site, 99, iFood, planilha e impressora juntos</p></div>
+      <div class="serv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Robôs em sites e sistemas</h3><p>Aquela tarefa de entrar num site, clicar, preencher e salvar todo dia vira um robô que faz isso por você.</p><p class="ex">Ex.: atualizar cardápio em aplicativos, baixar notas, conferir pedidos</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como-trabalhamos">
+  <div class="box">
+    <h2>Como trabalhamos</h2>
+    <p class="intro">Sem pacote pronto que não serve para você. Cada automação é feita para a rotina da sua empresa.</p>
+    <div class="passos">
+      <div class="passo"><div class="n">PASSO 1</div><h3>Você conta a tarefa</h3><p>Pelo WhatsApp mesmo: o que é feito, quem faz, quantas vezes por dia. Não precisa saber nada de tecnologia.</p></div>
+      <div class="passo"><div class="n">PASSO 2</div><h3>A gente monta</h3><p>Estudamos o processo, mostramos como vai ficar e construímos o robô ou o sistema.</p></div>
+      <div class="passo"><div class="n">PASSO 3</div><h3>Entrega e acompanhamento</h3><p>Instalamos, testamos com você no dia a dia e ajustamos até ficar redondo. O suporte continua depois.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="restaurantes" class="claro">
+  <div class="box duas">
+    <div>
+      <span class="selo">PRODUTO PRONTO</span>
+      <h2>Robô de pedidos para restaurantes</h2>
+      <p class="intro" style="margin-bottom:20px">Nosso sistema mais conhecido. O cliente pede pelo WhatsApp e a comanda sai na cozinha.</p>
+      <ul class="marcar">
+        <li>Atende o WhatsApp e anota o pedido do jeito que o cliente escreve</li>
+        <li>Imprime a comanda na hora, na impressora da cozinha</li>
+        <li>Confere o comprovante do Pix antes de liberar</li>
+        <li>Calcula a taxa de entrega pela distância</li>
+        <li>Troca o cardápio do dia na 99 e no iFood</li>
+        <li>Painel no celular para acompanhar tudo</li>
+      </ul>
+      <a class="btn zap" href="https://wa.me/5511976912277?text=Ol%C3%A1!%20Tenho%20um%20restaurante%20e%20quero%20conhecer%20o%20rob%C3%B4%20de%20pedidos." target="_blank" rel="noopener">Quero para o meu restaurante</a>
+    </div>
+    <div>
+      <div class="celular" aria-label="Exemplo de conversa com o robô de pedidos">
+        <div class="cel-topo"><div class="av">R</div><div><b>Seu Restaurante</b><span>online</span></div></div>
+        <div class="conversa">
+          <div class="msg cli">Boa tarde! Quero 2 marmitas grandes de frango grelhado pra entregar<i>11:42</i></div>
+          <div class="msg robo">Boa tarde! Anotado: 2 marmitas G de frango grelhado 😊 Qual o endereço?<i>11:42</i></div>
+          <div class="msg cli">Rua das Flores, 120 - Centro<i>11:43</i></div>
+          <div class="msg robo">Fica R$ 50,00 com a entrega. Pix, dinheiro ou cartão?<i>11:43</i></div>
+          <div class="msg cli">Pix<i>11:43</i></div>
+          <div class="msg robo">Pronto! Pedido #027 confirmado ✅<i>11:44</i></div>
+          <div class="imp">🖨️ Comanda #027 impressa na cozinha</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sob-medida" class="escuro2">
+  <div class="box duas">
+    <div>
+      <span class="selo">SOB MEDIDA</span>
+      <h2>Precisa de outro sistema? Manda mensagem.</h2>
+      <p class="intro" style="margin-bottom:22px">Não achou o que precisa aqui? A gente desenvolve do zero, do jeito da sua empresa. Alguns sistemas que fazem diferença no dia a dia:</p>
+      <div class="ideias">
+        <div><h4>Agenda que confirma sozinha</h4><p>O cliente marca pelo WhatsApp e recebe lembrete um dia antes. Menos falta, menos horário vazio.</p><span>Clínicas, salões, barbearias, oficinas</span></div>
+        <div><h4>Cobrança sem constrangimento</h4><p>Lembrete automático de mensalidade ou parcela, e o sistema marca quem já pagou.</p><span>Escolas, academias, prestadores de serviço</span></div>
+        <div><h4>Estoque que avisa antes de acabar</h4><p>Cada venda dá baixa no estoque e você recebe um aviso quando um produto está no fim.</p><span>Lojas, mercados, distribuidoras</span></div>
+        <div><h4>Orçamento em minutos</h4><p>O cliente diz o que precisa e o sistema monta o orçamento em PDF, com os seus preços.</p><span>Construção, gráficas, marcenarias</span></div>
+        <div><h4>O fechamento do dia no celular</h4><p>Vendas, gastos e pedidos somados sozinhos e enviados para você no fim do expediente.</p><span>Qualquer comércio</span></div>
+        <div><h4>Cliente que volta</h4><p>Mensagem de retorno, aniversário ou promoção para quem já comprou, na hora certa.</p><span>Restaurantes, lojas, estética</span></div>
+      </div>
+    </div>
+    <form class="pedido-form" id="formSistema" autocomplete="on">
+      <h3>Conte o que você precisa</h3>
+      <p>A mensagem vai pronta para o nosso WhatsApp.</p>
+      <label for="fNome">Seu nome</label>
+      <input id="fNome" name="nome" required maxlength="60" placeholder="Ex.: Maria">
+      <label for="fEmpresa">Empresa ou ramo</label>
+      <input id="fEmpresa" name="empresa" maxlength="80" placeholder="Ex.: Clínica, loja de roupas, oficina">
+      <label for="fTexto">O que você quer automatizar ou criar?</label>
+      <textarea id="fTexto" name="texto" required maxlength="800" rows="4" placeholder="Ex.: meus clientes faltam muito nos horários marcados e eu queria lembrar eles um dia antes"></textarea>
+      <button type="submit" class="btn zap">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="box">
+    <h2>Para quem é</h2>
+    <p class="intro" style="margin-bottom:18px">Para qualquer negócio que perde tempo com tarefa repetida, do pequeno comércio ao escritório.</p>
+    <div class="tags">
+      <span>Restaurantes e delivery</span><span>Lojas e comércio</span><span>Clínicas e consultórios</span><span>Salões e barbearias</span><span>Escritórios e contabilidade</span><span>Prestadores de serviço</span><span>Construção</span><span>Distribuidoras</span>
+    </div>
+  </div>
+</section>
+
+<section class="sobre">
+  <div class="box">
+    <h2>Começou dentro de uma cozinha</h2>
+    <p>A CVN Tecnologia nasceu em <strong>Bragança Paulista</strong>, automatizando um restaurante de marmitas de verdade: pedidos pelo WhatsApp, comandas, cardápio na 99 e no iFood, pedidos de empresas. Tudo isso roda lá todos os dias.</p>
+    <p>Foi ali que aprendemos o que importa: automação boa é a que aguenta a correria do dia a dia, não só a demonstração. Cliente que manda áudio, pedido editado, impressora sem papel, internet que cai. O robô precisa saber lidar com tudo isso.</p>
+    <p>Hoje levamos essa experiência para empresas de todos os tipos. O atendimento é direto, pelo WhatsApp, com quem fez o sistema.</p>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="box">
+    <h2>Dúvidas comuns</h2>
+    <details><summary>Que tipo de tarefa vocês automatizam?</summary><p>Quase tudo que é feito sempre do mesmo jeito: responder mensagens, anotar pedidos, copiar dados entre sistemas, preencher planilhas, mandar avisos, atualizar sites e aplicativos. Se não der para automatizar, a gente fala com sinceridade.</p></details>
+    <details><summary>Preciso entender de tecnologia?</summary><p>Não. Você explica a tarefa do seu jeito e a gente cuida do resto. No final, você usa um painel simples ou nem precisa mexer.</p></details>
+    <details><summary>Funciona com o que eu já uso?</summary><p>Na maioria dos casos, sim. O robô se conecta ao seu WhatsApp, às suas planilhas e aos sites e programas que você já usa, sem trocar tudo.</p></details>
+    <details><summary>Quanto tempo leva?</summary><p>Depende da tarefa. Automações simples ficam prontas em poucos dias. O robô de pedidos para restaurantes já está pronto e é instalado rápido.</p></details>
+    <details><summary>E se der algum problema depois?</summary><p>O suporte é direto pelo WhatsApp. E os nossos sistemas avisam sozinhos quando algo sai do normal, para resolver antes de virar prejuízo.</p></details>
+    <details><summary>Quanto custa?</summary><p>Cada automação tem um valor, de acordo com o tamanho da tarefa. Chame no WhatsApp, conte o que você precisa e a gente passa o orçamento.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="box">
+    <h2>Se tem repetição, <em>tem automação.</em></h2>
+    <p>Conte qual tarefa toma o seu tempo. A gente mostra como automatizar.</p>
+    <a class="btn zap" href="https://wa.me/5511976912277?text=Ol%C3%A1!%20Vi%20o%20site%20da%20CVN%20e%20quero%20automatizar%20uma%20tarefa." target="_blank" rel="noopener">Falar no WhatsApp · (11) 97691-2277</a>
+  </div>
+</section>
+
+<footer>
+  <div class="box">
+    <span>© 2026 CVN Tecnologia · Bragança Paulista - SP</span>
+    <span>WhatsApp: (11) 97691-2277</span>
+  </div>
+</footer>
+
+<a class="flutua" href="https://wa.me/5511976912277?text=Ol%C3%A1!%20Vi%20o%20site%20da%20CVN%20e%20quero%20automatizar%20uma%20tarefa." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.3 19.4L3 29l6.8-1.8A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+  // monta a mensagem e abre o WhatsApp da CVN (nada é guardado no site)
+  document.getElementById("formSistema").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nome = document.getElementById("fNome").value.trim();
+    var empresa = document.getElementById("fEmpresa").value.trim();
+    var texto = document.getElementById("fTexto").value.trim();
+    var msg = "Olá! Meu nome é " + nome + (empresa ? " (" + empresa + ")" : "") + ".\nPreciso de um sistema: " + texto;
+    window.open("https://wa.me/5511976912277?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
+</script>
+
+</body>
+</html>
